@@ -149,5 +149,216 @@ public class Dungeon_Quest {
             sword++;
             System.out.println("You found the sword! You will deal more damage.");
         }
+    }   
+}
+// Pha Lina: Potions, monsters and boss combat.
+
+    // Uses one potion to restore up to 30 HP.
+    public static void usePotion() {
+        if (potions == 0) {
+            System.out.println("You have no potions.");
+        } else if (hp == 100) {
+            System.out.println("Your HP is already full.");
+        } else {
+            potions--;
+            hp = Math.min(100, hp + 30);
+
+            System.out.println("Potion used. HP: " + hp + "/100.");
+        }
+    }
+
+    // Returns random damage between the minimum and maximum values.
+    public static int randomDamage(int minimum, int maximum) {
+        return minimum
+                + (int) (Math.random() * (maximum - minimum + 1));
+    }
+
+    // Makes the monster attack and checks if the player is defeated.
+    public static void monsterAttack() {
+        int damage = randomDamage(5, 12);
+
+        hp = Math.max(0, hp - damage);
+
+        System.out.println(
+                "Monster deals " + damage + " damage. Your HP: " + hp
+        );
+
+        if (hp == 0) {
+            System.out.println("You were defeated. Game over.");
+            finished = true;
+        }
+    }
+
+    // Runs a monster fight and returns true if the monster is defeated.
+    public static boolean fightMonster() {
+        int monsterHP = 25;
+
+        System.out.println(
+                "A monster appears! Monster HP: " + monsterHP
+        );
+
+        while (monsterHP > 0 && !finished) {
+            System.out.print("F: Fight | R: Run | H: Potion > ");
+
+            String choice = readCommand();
+
+            if (finished) {
+                return false;
+            }
+
+            if (choice.equals("R")) {
+                System.out.println(
+                        "You ran back. The monster remains."
+                );
+                return false;
+
+            } else if (choice.equals("H")) {
+                usePotion();
+
+            } else if (choice.equals("F")) {
+                monsterHP = attackMonster(monsterHP);
+
+                if (monsterHP > 0) {
+                    monsterAttack();
+                }
+
+            } else {
+                System.out.println("Enter F, R, or H.");
+            }
+        }
+
+        if (finished) {
+            return false;
+        }
+
+        System.out.println("Monster defeated!");
+        return true;
+    }
+
+    // Damages the monster and returns its remaining HP.
+    public static int attackMonster(int monsterHP) {
+        int damage = randomDamage(8, 15);
+
+        monsterHP = Math.max(0, monsterHP - damage);
+
+        System.out.println(
+                "You deal " + damage + " damage. Monster HP: " + monsterHP
+        );
+
+        return monsterHP;
+    }
+
+    // Runs the boss fight and returns true if the boss is defeated.
+    public static boolean fightBoss() {
+        int bossHP = 50;
+
+        System.out.println(
+                "The dungeon boss appears! Boss HP: " + bossHP
+        );
+
+        while (bossHP > 0 && !finished) {
+            System.out.print("F: Fight | R: Run | H: Potion > ");
+
+            String choice = readCommand();
+
+            if (finished) {
+                return false;
+            }
+
+            if (choice.equals("R")) {
+                System.out.println("You ran away. The boss remains.");
+                return false;
+
+            } else if (choice.equals("H")) {
+                usePotion();
+
+            } else if (choice.equals("F")) {
+                bossHP = attackBoss(bossHP);
+
+                if (bossHP > 0) {
+                    bossAttack();
+                }
+
+            } else {
+                System.out.println("Enter F, R, or H.");
+            }
+        }
+
+        if (finished) {
+            return false;
+        }
+
+        bossDefeated = true;
+        System.out.println("You defeated the boss!");
+
+        return true;
+    }
+
+    // Damages the boss and returns its remaining HP.
+    public static int attackBoss(int bossHP) {
+        int damage = randomDamage(8, 15);
+
+        bossHP = Math.max(0, bossHP - damage);
+
+        System.out.println(
+                "You deal " + damage + " damage. Boss HP: " + bossHP
+        );
+
+        return bossHP;
+    }
+
+    // Makes the boss attack and checks if the player is defeated.
+    public static void bossAttack() {
+        int damage = randomDamage(8, 16);
+
+        hp = Math.max(0, hp - damage);
+
+        System.out.println(
+                "Boss deals " + damage + " damage. Your HP: " + hp
+        );
+
+        if (hp == 0) {
+            System.out.println("You were defeated. Game over.");
+            finished = true;
+        }
+    }
+
+    // Both members: Main game loop.
+
+    // Starts the game and reads the player's movement as a character.
+    public static void main(String[] args) {
+        System.out.println("Find the key and escape the dungeon!");
+
+        while (!finished) {
+            showMap();
+            System.out.print("Enter the input: ");
+
+            if (!input.hasNextLine()) {
+                System.out.println("Input ended. Game closed.");
+                break;
+            }
+
+            String text = input.nextLine().trim();
+
+            if (text.length() != 1) {
+                System.out.println("Please enter one character.");
+                continue;
+            }
+
+            char movement = Character.toUpperCase(text.charAt(0));
+
+            if (movement == 'Q') {
+                System.out.println("Game closed.");
+                finished = true;
+
+            } else if (movement == 'H') {
+                usePotion();
+
+            } else {
+                movePlayer(movement);
+            }
+        }
+
+        input.close();
     }
 }
