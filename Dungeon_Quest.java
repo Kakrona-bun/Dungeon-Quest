@@ -1,6 +1,36 @@
 import java.util.Scanner;
 public class Dungeon_Quest {
     public static void main(String[] args) {
+        System.out.println("Find the key and escape the dungeon!");
+
+        while (!finished) {
+            showMap();
+            System.out.print("Enter the input: ");
+
+            if (!input.hasNextLine()) {
+                System.out.println("Input ended. Game closed.");
+                break;
+            }
+
+            String text = input.nextLine().trim();
+
+            if (text.length() != 1) {
+                System.out.println("Please enter one character.");
+                continue;
+            }
+
+            char movement = Character.toUpperCase(text.charAt(0));
+
+            if (movement == 'Q') {
+                System.out.println("Game closed.");
+                finished = true;
+
+            } else if (movement == 'H') {
+                usePotion();
+
+            } else {
+                movePlayer(movement);
+            }
 
     }
     //Bun Kakrona: map, movement, input.
@@ -321,44 +351,5 @@ public class Dungeon_Quest {
             System.out.println("You were defeated. Game over.");
             finished = true;
         }
-    }
-
-    // Both members: Main game loop.
-
-    // Starts the game and reads the player's movement as a character.
-    public static void main(String[] args) {
-        System.out.println("Find the key and escape the dungeon!");
-
-        while (!finished) {
-            showMap();
-            System.out.print("Enter the input: ");
-
-            if (!input.hasNextLine()) {
-                System.out.println("Input ended. Game closed.");
-                break;
-            }
-
-            String text = input.nextLine().trim();
-
-            if (text.length() != 1) {
-                System.out.println("Please enter one character.");
-                continue;
-            }
-
-            char movement = Character.toUpperCase(text.charAt(0));
-
-            if (movement == 'Q') {
-                System.out.println("Game closed.");
-                finished = true;
-
-            } else if (movement == 'H') {
-                usePotion();
-
-            } else {
-                movePlayer(movement);
-            }
-        }
-
-        input.close();
     }
 }
